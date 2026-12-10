@@ -10,7 +10,7 @@ A responsive professional portfolio for a Senior Software Engineer and Technical
 - A clear professional introduction and engineering focus.
 - Core capabilities across backend, frontend, cloud, data, architecture and technical leadership.
 - Links to public repositories with descriptions based on their current contents.
-- Professional delivery summaries for UKRI Funding Service, Verizon NTT and SSENSE. Client source code is private and is not published here.
+- Professional delivery summaries for UKRI Funding Service, Verizon NTT and SSENSE. The UKRI Award Management case study documents the engagement and architecture principles at a high level without exposing client implementation details. Client source code is private and is not published here.
 - Career history, education and certification aligned with the current résumé.
 - A learning section linking to the Developer Mastery Vault and selected technical books.
 - Downloadable résumé, contact links and responsive layouts.
