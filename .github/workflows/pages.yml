@@ -1,12 +1,10 @@
-name: Deploy to GitHub Pages
+name: Deploy portfolio to GitHub Pages
 
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
 
-# GitHub Pages permits only one active deployment at a time. Queue deploys
-# instead of racing CDN purge operations from rapid consecutive commits.
 concurrency:
   group: github-pages
   cancel-in-progress: false
@@ -20,13 +18,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v5
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Vite site
+        run: npm run build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
@@ -35,9 +39,8 @@ jobs:
     needs: build
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: github-pages
-          path: .
-      - uses: actions/deploy-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
