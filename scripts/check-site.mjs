@@ -23,6 +23,7 @@ if (existsSync(htmlPath)) {
   check(/name="description"/i.test(html), "Page has a meta description");
   check(/rel="canonical"/i.test(html), "Page has a canonical URL");
   check(/property="og:title"/i.test(html), "Page has Open Graph title metadata");
+  check(/application\/ld\+json/i.test(html), "Page includes structured Person data");
 
   const assetPaths = [
     ...[...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]),
