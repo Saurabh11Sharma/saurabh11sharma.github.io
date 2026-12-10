@@ -11,5 +11,20 @@ updates:
     groups:
       production-dependencies:
         dependency-type: production
-      development-dependencies:
+      vite-toolchain:
+        patterns:
+          - "vite"
+          - "@vitejs/plugin-react"
+      tailwind-toolchain:
+        patterns:
+          - "tailwindcss"
+          - "autoprefixer"
+          - "postcss"
+      other-development-dependencies:
         dependency-type: development
+        exclude-patterns:
+          - "vite"
+          - "@vitejs/plugin-react"
+          - "tailwindcss"
+          - "autoprefixer"
+          - "postcss"
