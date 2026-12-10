@@ -8,7 +8,6 @@ import {
   Code2,
   Database,
   FileDown,
-  Linkedin,
   Mail,
   MapPin,
   Menu,
@@ -304,7 +303,7 @@ function App() {
               </div>
               <div className="hero-socials">
                 <a href={PROFILE.github} target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub</a>
-                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
+                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Briefcase size={17} /> LinkedIn</a>
                 <a href={`mailto:${PROFILE.email}`}><Mail size={17} /> Email</a>
               </div>
             </div>
@@ -481,7 +480,7 @@ function App() {
             <p>Open to remote Senior Software Engineer, Lead Engineer and Backend / Full-Stack opportunities.</p>
             <div className="contact-actions">
               <a className="button button-light" href={`mailto:${PROFILE.email}`}><Mail size={17} /> Get in touch</a>
-              <a className="button button-outline-light" href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> Connect on LinkedIn</a>
+              <a className="button button-outline-light" href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Briefcase size={17} /> Connect on LinkedIn</a>
             </div>
             <div className="contact-meta"><span><MapPin size={15} /> India · Remote</span><span><Mail size={15} /> {PROFILE.email}</span></div>
           </div>
@@ -492,7 +491,7 @@ function App() {
         <div><strong>Saurabh Sharma</strong><span>Engineering Portfolio · {new Date().getFullYear()}</span></div>
         <div className="footer-links">
           <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Code2 size={18} /></a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Briefcase size={18} /></a>
           <a href={`mailto:${PROFILE.email}`} aria-label="Email"><Mail size={18} /></a>
         </div>
       </footer>
