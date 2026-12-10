@@ -68,6 +68,7 @@ jobs:
       - name: Keep generated output out of the pull request
         if: success()
         run: |
+          git clean -fd dist
           git checkout -- dist
           rm -f npm-audit-after.json
       - name: Open dependency update pull request
