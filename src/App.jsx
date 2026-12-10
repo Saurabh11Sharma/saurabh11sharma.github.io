@@ -263,6 +263,7 @@ function App() {
 
   return (
     <div className={dark ? "app-shell dark-theme" : "app-shell"}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <div className="nav-wrap">
           <a className="brand" href="#home" onClick={closeMenu} aria-label="Saurabh Sharma home">
@@ -270,7 +271,7 @@ function App() {
             <span>Saurabh Sharma<span className="brand-subtitle">ENGINEERING PORTFOLIO</span></span>
           </a>
 
-          <nav className={mobileOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
+          <nav id="primary-navigation" className={mobileOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
             {navItems.map(([label, href]) => (
               <a key={href} href={href} onClick={closeMenu}>{label}</a>
             ))}
@@ -281,14 +282,14 @@ function App() {
             <button className="icon-button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <button className="icon-button mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"}>
+            <button className="icon-button mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="primary-navigation">
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         <section className="hero-section" id="home">
           <div className="hero-grid">
             <div className="hero-copy">
