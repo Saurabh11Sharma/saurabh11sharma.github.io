@@ -28,6 +28,38 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Audit dependency vulnerabilities
+        shell: bash
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const audit = JSON.parse(readFileSync("npm-audit.json", "utf8"));
+          const counts = audit.metadata?.vulnerabilities ?? {};
+          console.log("Dependency audit summary:", JSON.stringify(counts));
+          for (const [name, item] of Object.entries(audit.vulnerabilities ?? {})) {
+            console.log(JSON.stringify({
+              package: name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              fixAvailable: item.fixAvailable,
+              via: item.via.map(entry => typeof entry === "string" ? entry : {
+                title: entry.title,
+                url: entry.url,
+                range: entry.range
+              })
+            }));
+          }
+          NODE
+      - name: Upload dependency audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-report
+          path: npm-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Build production site
         run: npm run build
       - name: Validate production artifacts
