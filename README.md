@@ -46,7 +46,7 @@ The production output is generated in the dist directory. Run `npm run check:sit
 
 ## Deployment
 
-The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pushes to main, validates the generated production artifacts, and deploys the dist directory to GitHub Pages. The separate .github/workflows/quality.yml workflow runs the same build and artifact checks for pushes and pull requests targeting main. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
+The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pushes to main, validates the generated production artifacts, and deploys the dist directory to GitHub Pages. The separate .github/workflows/quality.yml workflow runs the same build and artifact checks for pushes and pull requests targeting main. It also publishes an npm audit report as a workflow artifact. Dependabot is configured in .github/dependabot.yml to check npm dependencies weekly and group production and development updates into manageable pull requests. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
 
 ## Project structure
 
@@ -63,9 +63,11 @@ The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pu
     scripts/
       check-site.mjs
     LICENSE
-    .github/workflows/
-      pages.yml
-      quality.yml
+    .github/
+      dependabot.yml
+      workflows/
+        pages.yml
+        quality.yml
     index.html
     package.json
     vite.config.js
