@@ -405,6 +405,7 @@ function App() {
               <p className="eyebrow">PROFESSIONAL DELIVERY · PRIVATE SOURCE CODE</p>
               <h3>UKRI Funding Service — Award Management</h3>
               <p>At FornaxTech, working with Kerv Digital (London), I led an India-based engineering team and delivered the Award Management module to production within the agreed timeline. The work used Next.js, React, TypeScript, PostgreSQL, AWS and Docker, with DDD and Hexagonal Architecture. Client source code is not published in this portfolio.</p>
+              <a className="project-link" href="https://github.com/Saurabh11Sharma/saurabh11sharma.github.io/blob/main/docs/case-studies/ukri-award-management.md" target="_blank" rel="noreferrer">Read the case study <ArrowUpRight size={17} /></a>
             </div>
           </div>
           <div className="professional-case-grid">
