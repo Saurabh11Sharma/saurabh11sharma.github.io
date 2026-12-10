@@ -24,6 +24,7 @@ A responsive professional portfolio for a Senior Software Engineer and Technical
 - Lucide React icons
 - Custom responsive CSS
 - GitHub Pages with GitHub Actions
+- Automated pull-request and push checks for production builds and deployed artifact integrity
 
 ## Run locally
 
@@ -41,11 +42,11 @@ Vite prints the local development URL in the terminal.
     npm run build
     npm run preview
 
-The production output is generated in the dist directory.
+The production output is generated in the dist directory. Run `npm run check:site` after the build to verify required metadata, generated assets, résumé, favicon, robots file and sitemap.
 
 ## Deployment
 
-The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pushes to main and deploys the generated dist directory to GitHub Pages. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
+The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pushes to main, validates the generated production artifacts, and deploys the dist directory to GitHub Pages. The separate .github/workflows/quality.yml workflow runs the same build and artifact checks for pushes and pull requests targeting main. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
 
 ## Project structure
 
@@ -56,8 +57,11 @@ The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pu
       App.jsx
       index.css
       main.jsx
+    scripts/
+      check-site.mjs
     .github/workflows/
       pages.yml
+      quality.yml
     index.html
     package.json
     vite.config.js
