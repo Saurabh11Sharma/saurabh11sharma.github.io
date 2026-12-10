@@ -8,7 +8,6 @@ import {
   Code2,
   Database,
   FileDown,
-  Github,
   Linkedin,
   Mail,
   MapPin,
@@ -304,7 +303,7 @@ function App() {
                 <a className="button button-secondary" href={PROFILE.resume} target="_blank" rel="noreferrer"><FileDown size={17} /> View résumé</a>
               </div>
               <div className="hero-socials">
-                <a href={PROFILE.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
+                <a href={PROFILE.github} target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub</a>
                 <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
                 <a href={`mailto:${PROFILE.email}`}><Mail size={17} /> Email</a>
               </div>
@@ -492,7 +491,7 @@ function App() {
       <footer className="site-footer">
         <div><strong>Saurabh Sharma</strong><span>Engineering Portfolio · {new Date().getFullYear()}</span></div>
         <div className="footer-links">
-          <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Code2 size={18} /></a>
           <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
           <a href={`mailto:${PROFILE.email}`} aria-label="Email"><Mail size={18} /></a>
         </div>
