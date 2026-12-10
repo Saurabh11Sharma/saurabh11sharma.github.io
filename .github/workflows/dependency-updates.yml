@@ -1,0 +1,83 @@
+name: Automated dependency security updates
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/dependency-updates.yml"
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependency-security-updates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Apply compatible security updates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Apply compatible dependency fixes
+        run: npm audit fix
+      - name: Capture remaining audit findings
+        shell: bash
+        run: |
+          npm audit --json > npm-audit-after.json || true
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const audit = JSON.parse(readFileSync("npm-audit-after.json", "utf8"));
+          console.log("Post-update dependency audit:", JSON.stringify(
+            audit.metadata?.vulnerabilities ?? {}
+          ));
+          for (const [name, item] of Object.entries(audit.vulnerabilities ?? {})) {
+            console.log(JSON.stringify({
+              package: name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              fixAvailable: item.fixAvailable
+            }));
+          }
+          NODE
+      - name: Build production site
+        run: npm run build
+      - name: Validate production artifacts
+        run: npm run check:site
+      - name: Upload post-update audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-after-updates
+          path: npm-audit-after.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Open dependency update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/npm-security-updates
+          delete-branch: true
+          commit-message: "chore(deps): apply compatible security updates"
+          title: "chore(deps): apply compatible npm security updates"
+          body: |
+            ## Summary
+            - Apply npm's non-breaking security fixes to the dependency lockfile.
+            - Run the production build and portfolio artifact validation.
+            - Attach the post-update npm audit report for review.
+
+            This automation intentionally does not use `npm audit fix --force` or upgrade packages across major versions.
+          labels: dependencies, security
