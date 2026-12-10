@@ -20,9 +20,6 @@ updates:
           - "tailwindcss"
           - "autoprefixer"
           - "postcss"
-    ignore:
-      - dependency-name: "tailwindcss"
-        update-types: ["version-update:semver-major"]
       other-development-dependencies:
         dependency-type: development
         exclude-patterns:
@@ -31,3 +28,6 @@ updates:
           - "tailwindcss"
           - "autoprefixer"
           - "postcss"
+    ignore:
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
