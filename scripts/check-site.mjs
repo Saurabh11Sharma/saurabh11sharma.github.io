@@ -20,7 +20,7 @@ const cssPath = join(root, "src", "index.css");
 check(existsSync(cssPath), "Portfolio stylesheet is available");
 if (existsSync(cssPath)) {
   const stylesheet = readFileSync(cssPath, "utf8");
-  check(/@media\\s*\\(prefers-reduced-motion:\\s*reduce\\)/i.test(stylesheet),
+  check(/@media\s*\(prefers-reduced-motion:\s*reduce\)/i.test(stylesheet),
     "Styles respect the user's reduced-motion preference");
 }
 
