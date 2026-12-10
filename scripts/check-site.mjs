@@ -16,6 +16,14 @@ function check(condition, message) {
 
 check(existsSync(join(root, "LICENSE")), "Repository includes its declared MIT license");
 
+const cssPath = join(root, "src", "index.css");
+check(existsSync(cssPath), "Portfolio stylesheet is available");
+if (existsSync(cssPath)) {
+  const stylesheet = readFileSync(cssPath, "utf8");
+  check(/@media\\s*\\(prefers-reduced-motion:\\s*reduce\\)/i.test(stylesheet),
+    "Styles respect the user's reduced-motion preference");
+}
+
 const appPath = join(root, "src", "App.jsx");
 check(existsSync(appPath), "Portfolio application source is available");
 
