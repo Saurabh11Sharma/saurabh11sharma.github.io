@@ -19,15 +19,15 @@ check(existsSync(appPath), "Portfolio application source is available");
 
 if (existsSync(appPath)) {
   const source = readFileSync(appPath, "utf8");
-  const ids = new Set([...source.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]));
-  const anchors = [...source.matchAll(/\\bhref=["']#([^"']+)["']/g)].map(match => match[1]);
+  const ids = new Set([...source.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
+  const anchors = [...source.matchAll(/\bhref=["']#([^"']+)["']/g)].map(match => match[1]);
   check(anchors.length > 0, "Portfolio contains internal navigation links");
   for (const anchor of anchors) {
     check(ids.has(anchor), `Internal link target exists: #${anchor}`);
   }
 
-  const newTabLinks = [...source.matchAll(/<a\\b[^>]*target="_blank"[^>]*>/g)].map(match => match[0]);
-  check(newTabLinks.every(tag => /\\brel="[^"]*(?:noopener|noreferrer)[^"]*"/.test(tag)),
+  const newTabLinks = [...source.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map(match => match[0]);
+  check(newTabLinks.every(tag => /\brel="[^"]*(?:noopener|noreferrer)[^"]*"/.test(tag)),
     "Links opening new tabs include safe rel attributes");
 }
 
