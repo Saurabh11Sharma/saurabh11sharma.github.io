@@ -21,7 +21,11 @@ check(existsSync(appPath), "Portfolio application source is available");
 
 if (existsSync(appPath)) {
   const source = readFileSync(appPath, "utf8");
-  const ids = new Set([...source.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
+  const idValues = [...source.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  const ids = new Set(idValues);
+  const duplicateIds = [...new Set(idValues.filter((id, index) => idValues.indexOf(id) !== index))];
+  check(duplicateIds.length === 0,
+    duplicateIds.length === 0 ? "Static HTML id attributes are unique" : \`Duplicate HTML id attributes: \${duplicateIds.join(", ")}\`);
   const anchors = [...source.matchAll(/\bhref=["']#([^"']+)["']/g)].map(match => match[1]);
   check(anchors.length > 0, "Portfolio contains internal navigation links");
   for (const anchor of anchors) {
