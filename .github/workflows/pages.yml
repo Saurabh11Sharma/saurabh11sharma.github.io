@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Build Vite site
         run: npm run build
+      - name: Validate production artifacts
+        run: npm run check:site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
