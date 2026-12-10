@@ -1,0 +1,55 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = process.cwd();
+const dist = join(root, "dist");
+const failures = [];
+
+function check(condition, message) {
+  if (condition) {
+    console.log(`PASS  ${message}`);
+  } else {
+    console.error(`FAIL  ${message}`);
+    failures.push(message);
+  }
+}
+
+const htmlPath = join(dist, "index.html");
+check(existsSync(htmlPath), "Vite generated dist/index.html");
+
+if (existsSync(htmlPath)) {
+  const html = readFileSync(htmlPath, "utf8");
+  check(/<title>[^<]+<\/title>/i.test(html), "Page has a document title");
+  check(/name="description"/i.test(html), "Page has a meta description");
+  check(/rel="canonical"/i.test(html), "Page has a canonical URL");
+  check(/property="og:title"/i.test(html), "Page has Open Graph title metadata");
+
+  const assetPaths = [
+    ...[...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]),
+  ];
+
+  check(assetPaths.length > 0, "Built HTML references JavaScript or CSS assets");
+  for (const asset of assetPaths) {
+    const localPath = asset.startsWith("/")
+      ? join(dist, asset.slice(1))
+      : join(dist, asset);
+    check(existsSync(localPath), `Built asset exists: ${asset}`);
+  }
+}
+
+check(existsSync(join(dist, "Saurabh_Sharma.pdf")), "Résumé PDF is included in deployment output");
+check(existsSync(join(dist, "favicon.svg")), "Favicon is included in deployment output");
+check(existsSync(join(dist, "robots.txt")), "robots.txt is included in deployment output");
+check(existsSync(join(dist, "sitemap.xml")), "sitemap.xml is included in deployment output");
+
+if (existsSync(join(dist, "sitemap.xml"))) {
+  const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
+  check(sitemap.includes("https://saurabh11sharma.github.io/"), "Sitemap points to the production portfolio URL");
+}
+
+if (failures.length > 0) {
+  console.error(`\nSite validation failed: ${failures.length} check(s).`);
+  process.exitCode = 1;
+} else {
+  console.log("\nAll portfolio build checks passed.");
+}
