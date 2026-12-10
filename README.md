@@ -84,4 +84,4 @@ The site serves `public/Saurabh_Sharma.pdf` at `/Saurabh_Sharma.pdf`. This file 
 
 ## License
 
-The repository currently declares MIT in package metadata. Review the LICENSE file in the repository for the precise terms.
+The repository is distributed under the MIT License. See LICENSE for the complete terms.
