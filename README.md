@@ -42,7 +42,7 @@ Vite prints the local development URL in the terminal.
     npm run build
     npm run preview
 
-The production output is generated in the dist directory. Run `npm run check:site` after the build to verify required metadata, generated assets, résumé, favicon, robots file, sitemap, internal navigation targets, duplicate HTML IDs, and safe new-tab link attributes.
+The production output is generated in the dist directory. Run `npm run check:site` after the build to verify required metadata, generated assets, résumé, favicon, robots file, sitemap, internal navigation targets, duplicate HTML IDs, safe new-tab link attributes, and reduced-motion accessibility support.
 
 ## Deployment
 
