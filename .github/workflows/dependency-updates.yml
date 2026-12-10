@@ -65,6 +65,11 @@ jobs:
           path: npm-audit-after.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Keep generated output out of the pull request
+        if: success()
+        run: |
+          git checkout -- dist
+          rm -f npm-audit-after.json
       - name: Open dependency update pull request
         uses: peter-evans/create-pull-request@v7
         with:
