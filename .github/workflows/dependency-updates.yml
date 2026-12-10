@@ -80,4 +80,3 @@ jobs:
             - Attach the post-update npm audit report for review.
 
             This automation intentionally does not use `npm audit fix --force` or upgrade packages across major versions.
-          labels: dependencies, security
