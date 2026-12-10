@@ -336,7 +336,7 @@ function App() {
           <div className="hero-metrics">
             <div><strong>13<span>+</span></strong><small>Years in software engineering</small></div>
             <div><strong>3</strong><small>International client engagements highlighted</small></div>
-            <div><strong>50<span>%</span></strong><small>AWS infrastructure cost reduction at prior engagements</small></div>
+            <div><strong>AWS</strong><small>Cloud engineering & cost optimisation</small></div>
             <div><strong>Remote</strong><small>Distributed team collaboration</small></div>
           </div>
         </section>
