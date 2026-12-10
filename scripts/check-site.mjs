@@ -14,6 +14,8 @@ function check(condition, message) {
   }
 }
 
+check(existsSync(join(root, "LICENSE")), "Repository includes its declared MIT license");
+
 const appPath = join(root, "src", "App.jsx");
 check(existsSync(appPath), "Portfolio application source is available");
 
