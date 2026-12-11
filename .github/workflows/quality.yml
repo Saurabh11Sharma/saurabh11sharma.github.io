@@ -68,8 +68,13 @@ jobs:
         run: npm run build
       - name: Validate production artifacts
         run: npm run check:site
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install browsers for cross-browser tests
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: npx playwright install chromium firefox webkit
       - name: Run end-to-end browser tests
         run: npm run test:e2e
       - name: Upload Playwright report
