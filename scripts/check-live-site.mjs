@@ -27,7 +27,8 @@ const [homeResponse, robotsResponse, sitemapResponse, resumeResponse] = await Pr
 
 if (homeResponse.ok) {
   const html = await homeResponse.text();
-  check(/<title>Saurabh Sharma \\| Senior Software Engineer &amp; Technical Lead<\\/title>/i.test(html),
+  check(html.includes("<title>Saurabh Sharma | Senior Software Engineer &amp; Technical Lead</title>"),
+    "Live homepage serves the expected title");
     "Live homepage serves the expected title");
   check(html.includes('rel="canonical" href="https://saurabh11sharma.github.io/"'),
     "Live homepage serves its canonical URL");
@@ -36,7 +37,9 @@ if (homeResponse.ok) {
   const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? "";
   check(description.length >= 100 && description.length <= 160,
     `Live meta description has a useful length (${description.length} characters)`);
-  const jsonld = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i)?.[1];
+  const jsonLdStart = html.indexOf('<script type="application/ld+json">');
+  const jsonLdEnd = html.indexOf("</script>", jsonLdStart);
+  const jsonld = jsonLdStart >= 0 && jsonLdEnd > jsonLdStart ? html.slice(jsonLdStart + 35, jsonLdEnd) : null;
   let person;
   try { person = JSON.parse(jsonld ?? "null"); } catch { person = null; }
   check(person?.["@type"] === "Person" && person?.name === "Saurabh Sharma",
@@ -49,7 +52,7 @@ if (robotsResponse.ok) {
 }
 if (sitemapResponse.ok) {
   const sitemap = await sitemapResponse.text();
-  check(/<loc>https:\/\/saurabh11sharma\.github\.io\/<\\/loc>/.test(sitemap),
+  check(sitemap.includes("<loc>https://saurabh11sharma.github.io/</loc>"),
     "Live sitemap lists the canonical homepage");
 }
 if (resumeResponse.ok) {
@@ -61,5 +64,5 @@ if (failures.length) {
   console.error(`\\nLive-site validation failed: ${failures.length} check(s).`);
   process.exitCode = 1;
 } else {
-  console.log("\\nAll live-site checks passed.");
+  console.log("All live-site checks passed.");
 }
