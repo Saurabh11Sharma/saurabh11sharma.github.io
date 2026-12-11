@@ -67,6 +67,7 @@ The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pu
     tests/
       e2e/
         portfolio.spec.js
+    LICENSE
     .github/
       dependabot.yml
       workflows/
