@@ -73,9 +73,20 @@ test("mobile layout does not introduce horizontal page overflow", async ({ page 
 
 test("accessibility: page has no WCAG A/AA automated violations", async ({ page }) => {
   await page.goto("/");
-  const results = await new AxeBuilder({ page })
+  const scan = () => new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
+
+  let results = await scan();
+  expect(results.violations).toEqual([]);
+
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  results = await scan();
+  expect(results.violations).toEqual([]);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  results = await scan();
   expect(results.violations).toEqual([]);
 });
 
