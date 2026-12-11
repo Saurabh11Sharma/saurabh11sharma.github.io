@@ -1,0 +1,65 @@
+const origin = process.env.SITE_URL ?? "https://saurabh11sharma.github.io";
+const failures = [];
+
+function check(condition, message) {
+  if (condition) console.log(`PASS  ${message}`);
+  else {
+    console.error(`FAIL  ${message}`);
+    failures.push(message);
+  }
+}
+
+async function get(path) {
+  const response = await fetch(new URL(path, origin), {
+    headers: { "user-agent": "portfolio-live-smoke-check/1.0" },
+    signal: AbortSignal.timeout(15000),
+  });
+  check(response.ok, `${path} responds successfully (HTTP ${response.status})`);
+  return response;
+}
+
+const [homeResponse, robotsResponse, sitemapResponse, resumeResponse] = await Promise.all([
+  get("/"),
+  get("/robots.txt"),
+  get("/sitemap.xml"),
+  get("/Saurabh_Sharma.pdf"),
+]);
+
+if (homeResponse.ok) {
+  const html = await homeResponse.text();
+  check(/<title>Saurabh Sharma \\| Senior Software Engineer &amp; Technical Lead<\\/title>/i.test(html),
+    "Live homepage serves the expected title");
+  check(html.includes('rel="canonical" href="https://saurabh11sharma.github.io/"'),
+    "Live homepage serves its canonical URL");
+  check(html.includes('name="robots" content="index, follow'),
+    "Live homepage permits indexing");
+  const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? "";
+  check(description.length >= 100 && description.length <= 160,
+    `Live meta description has a useful length (${description.length} characters)`);
+  const jsonld = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i)?.[1];
+  let person;
+  try { person = JSON.parse(jsonld ?? "null"); } catch { person = null; }
+  check(person?.["@type"] === "Person" && person?.name === "Saurabh Sharma",
+    "Live Person JSON-LD is parseable and identifies the portfolio owner");
+}
+
+if (robotsResponse.ok) {
+  check((await robotsResponse.text()).includes("Sitemap: https://saurabh11sharma.github.io/sitemap.xml"),
+    "Live robots.txt points to the sitemap");
+}
+if (sitemapResponse.ok) {
+  const sitemap = await sitemapResponse.text();
+  check(/<loc>https:\/\/saurabh11sharma\.github\.io\/<\\/loc>/.test(sitemap),
+    "Live sitemap lists the canonical homepage");
+}
+if (resumeResponse.ok) {
+  check((resumeResponse.headers.get("content-type") ?? "").includes("application/pdf"),
+    "Live résumé is served as a PDF");
+}
+
+if (failures.length) {
+  console.error(`\\nLive-site validation failed: ${failures.length} check(s).`);
+  process.exitCode = 1;
+} else {
+  console.log("\\nAll live-site checks passed.");
+}
