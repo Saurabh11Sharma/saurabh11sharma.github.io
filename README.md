@@ -60,14 +60,17 @@ The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pu
       case-studies/
         ukri-award-management.md
       seo-and-search-console.md
+      portfolio-content-review.md
     scripts/
       check-site.mjs
+      check-live-site.mjs
     LICENSE
     .github/
       dependabot.yml
       workflows/
         pages.yml
         quality.yml
+        refresh-quality-lockfile.yml (temporary; removed after dependency resolution)
     .lighthouserc.json
     index.html
     package.json
