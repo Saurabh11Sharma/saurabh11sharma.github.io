@@ -40,7 +40,7 @@ body { background: var(--paper); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 ::selection { background: #dbe8ff; color: #10233d; }
 
-.app-shell { color: var(--ink); background: var(--paper); min-height: 100vh; transition: background .25s ease, color .25s ease; }
+.app-shell { color: var(--ink); background: var(--paper); min-height: 100vh; }
 .app-shell.dark-theme {
   --ink: #e8eef8;
   --muted: #a4b3c8;
