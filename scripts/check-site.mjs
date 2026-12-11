@@ -22,6 +22,8 @@ if (existsSync(cssPath)) {
   const stylesheet = readFileSync(cssPath, "utf8");
   check(/@media\s*\(prefers-reduced-motion:\s*reduce\)/i.test(stylesheet),
     "Styles respect the user's reduced-motion preference");
+  check(/:focus-visible\s*\{/i.test(stylesheet),
+    "Keyboard focus has a visible focus indicator");
 }
 
 const appPath = join(root, "src", "App.jsx");
@@ -29,6 +31,10 @@ check(existsSync(appPath), "Portfolio application source is available");
 
 if (existsSync(appPath)) {
   const source = readFileSync(appPath, "utf8");
+  check(/className="skip-link"/.test(source) && /href="#main-content"/.test(source),
+    "A keyboard-accessible skip link targets the main content");
+  check(/aria-expanded=\{mobileOpen\}/.test(source) && /aria-controls="primary-navigation"/.test(source),
+    "Mobile navigation exposes its expanded state and controlled navigation region");
   const idValues = [...source.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
   const ids = new Set(idValues);
   const duplicateIds = [...new Set(idValues.filter((id, index) => idValues.indexOf(id) !== index))];
@@ -50,10 +56,14 @@ check(existsSync(htmlPath), "Vite generated dist/index.html");
 
 if (existsSync(htmlPath)) {
   const html = readFileSync(htmlPath, "utf8");
+  check(/<html\b[^>]*lang="en"/i.test(html), "Document declares its primary language");
+  check(/name="viewport"/i.test(html), "Page declares a responsive viewport");
   check(/<title>[^<]+<\/title>/i.test(html), "Page has a document title");
   check(/name="description"/i.test(html), "Page has a meta description");
   check(/rel="canonical"/i.test(html), "Page has a canonical URL");
   check(/property="og:title"/i.test(html), "Page has Open Graph title metadata");
+  check(/property="og:description"/i.test(html), "Page has Open Graph description metadata");
+  check(/name="twitter:card"/i.test(html), "Page has a Twitter card type");
   check(/application\/ld\+json/i.test(html), "Page includes structured Person data");
 
   const assetPaths = [
