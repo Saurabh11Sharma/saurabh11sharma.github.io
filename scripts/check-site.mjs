@@ -59,8 +59,13 @@ if (existsSync(htmlPath)) {
   check(/<html\b[^>]*lang="en"/i.test(html), "Document declares its primary language");
   check(/name="viewport"/i.test(html), "Page declares a responsive viewport");
   check(/<title>[^<]+<\/title>/i.test(html), "Page has a document title");
-  check(/name="description"/i.test(html), "Page has a meta description");
-  check(/rel="canonical"/i.test(html), "Page has a canonical URL");
+  const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? "";
+  check(description.length >= 100 && description.length <= 160,
+    `Meta description is concise and descriptive (${description.length} characters)`);
+  check(/<link rel="canonical" href="https:\/\/saurabh11sharma\.github\.io\/"\s*\/>/i.test(html),
+    "Canonical URL points to the production portfolio");
+  check(/<meta name="robots" content="index, follow/i.test(html),
+    "Search crawlers are allowed to index the site");
   check(/property="og:title"/i.test(html), "Page has Open Graph title metadata");
   check(/property="og:description"/i.test(html), "Page has Open Graph description metadata");
   check(/name="twitter:card"/i.test(html), "Page has a Twitter card type");
@@ -108,7 +113,11 @@ check(existsSync(join(dist, "sitemap.xml")), "sitemap.xml is included in deploym
 
 if (existsSync(join(dist, "sitemap.xml"))) {
   const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
-  check(sitemap.includes("https://saurabh11sharma.github.io/"), "Sitemap points to the production portfolio URL");
+  check(/<urlset\\b/i.test(sitemap) && /<loc>https:\/\/saurabh11sharma\.github\.io\/<\\/loc>/i.test(sitemap),
+    "Sitemap contains the canonical production homepage URL");
+  const robots = readFileSync(join(dist, "robots.txt"), "utf8");
+  check(robots.includes("Sitemap: https://saurabh11sharma.github.io/sitemap.xml"),
+    "robots.txt advertises the canonical sitemap URL");
 }
 
 if (failures.length > 0) {
