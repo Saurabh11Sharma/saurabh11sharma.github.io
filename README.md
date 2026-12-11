@@ -64,14 +64,16 @@ The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pu
     scripts/
       check-site.mjs
       check-live-site.mjs
-    LICENSE
+    tests/
+      e2e/
+        portfolio.spec.js
     .github/
       dependabot.yml
       workflows/
         pages.yml
         quality.yml
-        refresh-quality-lockfile.yml (temporary; removed after dependency resolution)
     .lighthouserc.json
+    playwright.config.js
     index.html
     package.json
     vite.config.js
