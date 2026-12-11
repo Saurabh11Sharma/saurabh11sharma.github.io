@@ -81,7 +81,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Run Lighthouse CI
-        run: npm run lighthouse
+        run: CHROME_PATH=$(node --input-type=module -e 'import { chromium } from "playwright"; console.log(chromium.executablePath())') npm run lighthouse
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v7
