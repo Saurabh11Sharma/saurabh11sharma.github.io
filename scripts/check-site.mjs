@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
@@ -66,6 +66,22 @@ if (existsSync(htmlPath)) {
       ? join(dist, asset.slice(1))
       : join(dist, asset);
     check(existsSync(localPath), `Built asset exists: ${asset}`);
+
+    if (existsSync(localPath)) {
+      const sizeBytes = statSync(localPath).size;
+      const extension = asset.split("?")[0].split(".").pop()?.toLowerCase();
+      const budgetBytes = extension === "js"
+        ? 350 * 1024
+        : extension === "css"
+          ? 40 * 1024
+          : Number.POSITIVE_INFINITY;
+      if (Number.isFinite(budgetBytes)) {
+        const sizeKiB = (sizeBytes / 1024).toFixed(1);
+        const budgetKiB = (budgetBytes / 1024).toFixed(0);
+        check(sizeBytes <= budgetBytes,
+          `Built ${extension.toUpperCase()} asset stays within the ${budgetKiB} KiB budget (${sizeKiB} KiB)`);
+      }
+    }
   }
 }
 
