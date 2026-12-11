@@ -264,8 +264,8 @@ function App() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <div className="nav-wrap">
-          <a className="brand" href="#home" onClick={closeMenu} aria-label="Saurabh Sharma home">
-            <span className="brand-mark">SS</span>
+          <a className="brand" href="#home" onClick={closeMenu}>
+            <span className="brand-mark" aria-hidden="true">SS</span>
             <span>Saurabh Sharma<span className="brand-subtitle">ENGINEERING PORTFOLIO</span></span>
           </a>
 
