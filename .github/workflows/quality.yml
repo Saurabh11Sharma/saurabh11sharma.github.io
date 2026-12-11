@@ -31,7 +31,11 @@ jobs:
       - name: Audit dependency vulnerabilities
         shell: bash
         run: |
-          npm audit --json > npm-audit.json || true
+          npm audit --audit-level=high --json > npm-audit.json || audit_exit=$?
+          if [ "${audit_exit:-0}" -ne 0 ]; then
+            echo "npm audit found high or critical vulnerabilities; see the uploaded report."
+            exit "$audit_exit"
+          fi
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
           const audit = JSON.parse(readFileSync("npm-audit.json", "utf8"));
