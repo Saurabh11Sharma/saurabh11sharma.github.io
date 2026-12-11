@@ -20,9 +20,8 @@ A responsive professional portfolio for a Senior Software Engineer and Technical
 
 - React 19
 - Vite 8 with the official React plugin
-- Tailwind CSS 3 (legacy configuration retained; the site currently uses custom responsive CSS)
 - Lucide React icons
-- Custom responsive CSS
+- Custom responsive CSS with a small framework-independent reset
 - GitHub Pages with GitHub Actions
 - Automated pull-request and push checks for production builds and deployed artifact integrity
 
@@ -46,7 +45,7 @@ The production output is generated in the dist directory. Run `npm run check:sit
 
 ## Deployment
 
-The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pushes to main, validates the generated production artifacts, and deploys the dist directory to GitHub Pages. The separate .github/workflows/quality.yml workflow runs the same build and artifact checks for pushes and pull requests targeting main. It also publishes an npm audit report as a workflow artifact. Dependabot is configured in .github/dependabot.yml to check npm dependencies and GitHub Actions weekly, grouping related updates and separating the Vite and Tailwind toolchains. Major toolchain upgrades are merged only after their configuration changes and CI checks are validated. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
+The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pushes to main, validates the generated production artifacts, and deploys the dist directory to GitHub Pages. The separate .github/workflows/quality.yml workflow runs the same build and artifact checks for pushes and pull requests targeting main. It also publishes an npm audit report as a workflow artifact. Dependabot is configured in .github/dependabot.yml to check npm dependencies and GitHub Actions weekly, grouping related updates and separating the Vite and Vite toolchain. The site has no Tailwind utility-class usage; the previous Tailwind-only reset and unused animation dependency were removed to reduce build dependencies. Major toolchain upgrades are merged only after their configuration changes and CI checks are validated. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
 
 ## Project structure
 
@@ -86,7 +85,7 @@ Keep claims verifiable and link project cards to the exact repository. Client wo
 
 ## Résumé asset
 
-The site serves `public/Saurabh_Sharma.pdf` at `/Saurabh_Sharma.pdf`. This file was replaced with the exact uploaded CV stored as `public/Saurabh Sharma_Full_Stack_Node.pdf`; the two files currently contain identical PDF data. Keep the canonical `Saurabh_Sharma.pdf` asset aligned with the latest approved résumé before sharing the portfolio with recruiters.
+The site serves `public/Saurabh_Sharma.pdf` at `/Saurabh_Sharma.pdf`. Keep this canonical asset aligned with the latest approved résumé before sharing the portfolio with recruiters. The repository also retains the original uploaded filename as a separate copy.
 
 ## License
 
