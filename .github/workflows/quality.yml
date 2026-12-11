@@ -68,8 +68,8 @@ jobs:
         run: npm run build
       - name: Validate production artifacts
         run: npm run check:site
-      - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+      - name: Install browsers for cross-browser tests
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Run end-to-end browser tests
         run: npm run test:e2e
       - name: Upload Playwright report
