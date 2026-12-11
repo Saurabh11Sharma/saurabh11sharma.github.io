@@ -45,12 +45,6 @@
             "minScore": 0.98
           }
         ],
-        "resource-summary:total-byte-weight": [
-          "warn",
-          {
-            "maxNumericValue": 600000
-          }
-        ],
         "largest-contentful-paint": [
           "warn",
           {
@@ -61,6 +55,12 @@
           "warn",
           {
             "maxNumericValue": 0.1
+          }
+        ],
+        "total-byte-weight": [
+          "warn",
+          {
+            "maxNumericValue": 600000
           }
         ]
       }
