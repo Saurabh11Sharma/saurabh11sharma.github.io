@@ -77,6 +77,12 @@ if (existsSync(htmlPath)) {
       : join(dist, asset);
     check(existsSync(localPath), `Built asset exists: ${asset}`);
 
+    if (existsSync(localPath) && asset.endsWith(".css")) {
+      const builtCss = readFileSync(localPath, "utf8");
+      check(!/@tailwind\\b|tailwindcss/i.test(builtCss),
+        "Built CSS does not contain removed Tailwind directives or runtime references");
+    }
+
     if (existsSync(localPath)) {
       const sizeBytes = statSync(localPath).size;
       const extension = asset.split("?")[0].split(".").pop()?.toLowerCase();
