@@ -9,7 +9,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "check:site": "node scripts/check-site.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "audit:a11y": "playwright test --grep accessibility",
+    "lighthouse": "lhci autorun"
   },
   "repository": {
     "type": "git",
@@ -40,6 +42,8 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.2",
-    "@playwright/test": "^1.57.0"
+    "@playwright/test": "^1.57.0",
+    "@axe-core/playwright": "^4.11.1",
+    "@lhci/cli": "^0.17.0"
   }
 }

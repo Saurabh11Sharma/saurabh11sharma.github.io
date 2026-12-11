@@ -1,10 +1,10 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("home page exposes the portfolio identity and key sections", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Saurabh Sharma/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("reliable software");
-
   for (const section of ["about", "expertise", "projects", "experience", "learning", "contact"]) {
     await expect(page.locator(`#${section}`)).toHaveCount(1);
   }
@@ -25,7 +25,6 @@ test("mobile navigation opens, navigates and closes", async ({ page }) => {
   await expect(openButton).toBeVisible();
   await openButton.click();
   await expect(page.getByRole("button", { name: "Close navigation" })).toHaveAttribute("aria-expanded", "true");
-
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   await expect(navigation.getByRole("link", { name: "Experience", exact: true })).toBeVisible();
   await navigation.getByRole("link", { name: "Experience", exact: true }).click();
@@ -36,9 +35,8 @@ test("mobile navigation opens, navigates and closes", async ({ page }) => {
 test("theme control switches between light and dark themes", async ({ page }) => {
   await page.goto("/");
   const shell = page.locator(".app-shell");
-  const themeButton = page.getByRole("button", { name: "Switch to dark theme" });
   await expect(shell).not.toHaveClass(/dark-theme/);
-  await themeButton.click();
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await expect(shell).toHaveClass(/dark-theme/);
   await page.getByRole("button", { name: "Switch to light theme" }).click();
   await expect(shell).not.toHaveClass(/dark-theme/);
@@ -56,8 +54,7 @@ test("skip link is keyboard accessible and targets main content", async ({ page 
 
 test("résumé PDF is served from the deployed site", async ({ page, request }) => {
   await page.goto("/");
-  const resumeLink = page.getByRole("link", { name: /View résumé/ });
-  await expect(resumeLink).toHaveAttribute("href", "/Saurabh_Sharma.pdf");
+  await expect(page.getByRole("link", { name: /View résumé/ })).toHaveAttribute("href", "/Saurabh_Sharma.pdf");
   const response = await request.get("/Saurabh_Sharma.pdf");
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["content-type"]).toContain("application/pdf");
@@ -72,4 +69,57 @@ test("mobile layout does not introduce horizontal page overflow", async ({ page 
     content: document.documentElement.scrollWidth,
   }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
+
+test("accessibility: page has no WCAG A/AA automated violations", async ({ page }) => {
+  await page.goto("/");
+  const scan = () => new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+
+  let results = await scan();
+  expect(results.violations).toEqual([]);
+
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  results = await scan();
+  expect(results.violations).toEqual([]);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  results = await scan();
+  expect(results.violations).toEqual([]);
+});
+
+test("SEO metadata, structured data, robots and sitemap are valid", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Senior Software Engineer/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://saurabh11sharma.github.io/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /index/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Saurabh Sharma/);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary");
+  const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(person["@context"]).toBe("https://schema.org");
+  expect(person["@type"]).toBe("Person");
+  expect(person.name).toBe("Saurabh Sharma");
+  expect(person.sameAs).toContain("https://www.linkedin.com/in/saurabh11sharma/");
+  const [robots, sitemap] = await Promise.all([request.get("/robots.txt"), request.get("/sitemap.xml")]);
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain("https://saurabh11sharma.github.io/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("<loc>https://saurabh11sharma.github.io/</loc>");
+});
+
+test("portfolio experience and project links remain internally consistent", async ({ page }) => {
+  await page.goto("/");
+  const body = await page.locator("body").innerText();
+  expect(body).toContain("Dec 2025 – Aug 2026");
+  expect(body).toContain("Award Management module");
+  expect(body).toContain("Mar 2024 – Aug 2025");
+  expect(body).toContain("Radiant Digital");
+  const projectLinks = await page.locator(".project-card a.project-link").evaluateAll(links => links.map(link => link.href));
+  expect(projectLinks).toHaveLength(6);
+  for (const href of projectLinks) {
+    expect(new URL(href).protocol).toBe("https:");
+    expect(new URL(href).hostname).toBe("github.com");
+  }
 });

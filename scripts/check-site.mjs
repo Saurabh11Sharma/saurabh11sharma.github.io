@@ -46,6 +46,9 @@ if (existsSync(appPath)) {
     check(ids.has(anchor), `Internal link target exists: #${anchor}`);
   }
 
+  const projectUrls = [...source.matchAll(/href:\s*"(https:\/\/github\.com\/Saurabh11Sharma\/[^"]+)"/g)].map(match => match[1]);
+  check(projectUrls.length === 6 && new Set(projectUrls).size === projectUrls.length && projectUrls.every(url => url.startsWith("https://github.com/Saurabh11Sharma/")),
+    "Six public project cards use unique HTTPS GitHub repository links");
   const newTabLinks = [...source.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map(match => match[0]);
   check(newTabLinks.every(tag => /\brel="[^"]*(?:noopener|noreferrer)[^"]*"/.test(tag)),
     "Links opening new tabs include safe rel attributes");
@@ -59,12 +62,22 @@ if (existsSync(htmlPath)) {
   check(/<html\b[^>]*lang="en"/i.test(html), "Document declares its primary language");
   check(/name="viewport"/i.test(html), "Page declares a responsive viewport");
   check(/<title>[^<]+<\/title>/i.test(html), "Page has a document title");
-  check(/name="description"/i.test(html), "Page has a meta description");
-  check(/rel="canonical"/i.test(html), "Page has a canonical URL");
+  const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? "";
+  check(description.length >= 100 && description.length <= 160,
+    `Meta description is concise and descriptive (${description.length} characters)`);
+  check(/<link rel="canonical" href="https:\/\/saurabh11sharma\.github\.io\/"\s*\/>/i.test(html),
+    "Canonical URL points to the production portfolio");
+  check(/<meta name="robots" content="index, follow/i.test(html),
+    "Search crawlers are allowed to index the site");
   check(/property="og:title"/i.test(html), "Page has Open Graph title metadata");
   check(/property="og:description"/i.test(html), "Page has Open Graph description metadata");
   check(/name="twitter:card"/i.test(html), "Page has a Twitter card type");
-  check(/application\/ld\+json/i.test(html), "Page includes structured Person data");
+  const jsonLdStart = html.indexOf('<script type="application/ld+json">');
+  const jsonLdEnd = html.indexOf("</script>", jsonLdStart);
+  let personData = null;
+  try { personData = jsonLdStart >= 0 && jsonLdEnd > jsonLdStart ? JSON.parse(html.slice(jsonLdStart + 35, jsonLdEnd)) : null; } catch { personData = null; }
+  check(personData?.["@context"] === "https://schema.org" && personData?.["@type"] === "Person" && personData?.name === "Saurabh Sharma",
+    "Person structured data is valid JSON-LD with the expected identity");
 
   const assetPaths = [
     ...[...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]),
@@ -108,7 +121,11 @@ check(existsSync(join(dist, "sitemap.xml")), "sitemap.xml is included in deploym
 
 if (existsSync(join(dist, "sitemap.xml"))) {
   const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
-  check(sitemap.includes("https://saurabh11sharma.github.io/"), "Sitemap points to the production portfolio URL");
+  check(sitemap.includes("<urlset") && sitemap.includes("<loc>https://saurabh11sharma.github.io/</loc>"),
+    "Sitemap contains the canonical production homepage URL");
+  const robots = readFileSync(join(dist, "robots.txt"), "utf8");
+  check(robots.includes("Sitemap: https://saurabh11sharma.github.io/sitemap.xml"),
+    "robots.txt advertises the canonical sitemap URL");
 }
 
 if (failures.length > 0) {

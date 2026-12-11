@@ -68,8 +68,15 @@ jobs:
         run: npm run build
       - name: Validate production artifacts
         run: npm run check:site
-      - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install browser system dependencies
+        run: npx playwright install-deps chromium firefox webkit
+      - name: Install browsers for cross-browser tests
+        run: npx playwright install chromium firefox webkit
       - name: Run end-to-end browser tests
         run: npm run test:e2e
       - name: Upload Playwright report
@@ -78,5 +85,16 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Run Lighthouse CI
+        run: CHROME_PATH=$(node --input-type=module -e 'import { chromium } from "playwright"; console.log(chromium.executablePath())') npm run lighthouse
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14

@@ -23,7 +23,7 @@ A responsive professional portfolio for a Senior Software Engineer and Technical
 - Lucide React icons
 - Custom responsive CSS with a small framework-independent reset
 - GitHub Pages with GitHub Actions
-- Automated pull-request and push checks for production builds, deployed artifact integrity and high/critical dependency vulnerability gating
+- Automated pull-request and push checks for production builds, WCAG A/AA accessibility scans, Chromium / Firefox / WebKit browser journeys, Lighthouse performance / accessibility / best-practice / SEO budgets and high/critical dependency vulnerability gating
 
 ## Run locally
 
@@ -41,11 +41,11 @@ Vite prints the local development URL in the terminal.
     npm run build
     npm run preview
 
-The production output is generated in the dist directory. Run `npm run check:site` after the build to verify required metadata, generated assets, résumé, favicon, robots file, sitemap, internal navigation targets, duplicate HTML IDs, safe new-tab link attributes, keyboard navigation hooks, and reduced-motion accessibility support. Run `npm run test:e2e` after a production build to execute Chromium browser tests for the home page, desktop and mobile navigation, theme switching, skip navigation, résumé delivery and mobile overflow.
+The production output is generated in the dist directory. Run `npm run check:site` after the build to verify required metadata, generated assets, résumé, favicon, robots file, sitemap, internal navigation targets, duplicate HTML IDs, safe new-tab link attributes, keyboard navigation hooks, and reduced-motion accessibility support. Run `npm run test:e2e` after a production build to execute Chromium, Firefox and WebKit browser tests for navigation, theme switching, skip navigation, résumé delivery, mobile overflow, automated WCAG checks, SEO metadata and portfolio-content consistency. Run `npm run lighthouse` to generate Lighthouse CI reports and enforce the repository's performance, accessibility, best-practice and SEO budgets.
 
 ## Deployment
 
-The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pushes to main, validates the generated production artifacts, and deploys the dist directory to GitHub Pages. The separate .github/workflows/quality.yml workflow runs the production build, artifact checks and Chromium end-to-end suite for pushes and pull requests targeting main. Playwright HTML reports are uploaded as workflow artifacts on failure or success, and the workflow also publishes an npm audit report. Dependabot is configured in .github/dependabot.yml to check npm dependencies and GitHub Actions weekly, grouping production dependencies and keeping the Vite toolchain updates together. The site has no Tailwind utility-class usage; the previous Tailwind-only reset and unused animation dependency were removed to reduce build dependencies. Major toolchain upgrades are merged only after their configuration changes and CI checks are validated. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
+The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pushes to main, validates the generated production artifacts, and deploys the dist directory to GitHub Pages. The separate .github/workflows/quality.yml workflow runs the production build, artifact checks, cross-browser Playwright suite, axe-core WCAG scans and Lighthouse CI assertions for pushes and pull requests targeting main. Playwright, Lighthouse and npm audit reports are uploaded as workflow artifacts. Dependabot is configured in .github/dependabot.yml to check npm dependencies and GitHub Actions weekly, grouping production dependencies and keeping the Vite toolchain updates together. The site has no Tailwind utility-class usage; the previous Tailwind-only reset and unused animation dependency were removed to reduce build dependencies. Major toolchain upgrades are merged only after their configuration changes and CI checks are validated. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
 
 ## Project structure
 
@@ -59,14 +59,23 @@ The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pu
     docs/
       case-studies/
         ukri-award-management.md
+      seo-and-search-console.md
+      portfolio-content-review.md
+      accessibility-performance-baseline.md
     scripts/
       check-site.mjs
+      check-live-site.mjs
+    tests/
+      e2e/
+        portfolio.spec.js
     LICENSE
     .github/
       dependabot.yml
       workflows/
         pages.yml
         quality.yml
+    .lighthouserc.json
+    playwright.config.js
     index.html
     package.json
     vite.config.js
