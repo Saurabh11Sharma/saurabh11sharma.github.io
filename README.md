@@ -61,6 +61,7 @@ The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pu
         ukri-award-management.md
       seo-and-search-console.md
       portfolio-content-review.md
+      accessibility-performance-baseline.md
     scripts/
       check-site.mjs
       check-live-site.mjs
