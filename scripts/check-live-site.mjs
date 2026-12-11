@@ -27,7 +27,7 @@ const [homeResponse, robotsResponse, sitemapResponse, resumeResponse] = await Pr
 
 if (homeResponse.ok) {
   const html = await homeResponse.text();
-  check(html.includes("<title>Saurabh Sharma | Senior Software Engineer &amp; Technical Lead</title>"),
+  check(html.includes("<title>Saurabh Sharma | Senior Software Engineer & Technical Lead</title>"),
     "Live homepage serves the expected title");
   check(html.includes('rel="canonical" href="https://saurabh11sharma.github.io/"'),
     "Live homepage serves its canonical URL");
