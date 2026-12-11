@@ -29,7 +29,6 @@ if (homeResponse.ok) {
   const html = await homeResponse.text();
   check(html.includes("<title>Saurabh Sharma | Senior Software Engineer &amp; Technical Lead</title>"),
     "Live homepage serves the expected title");
-    "Live homepage serves the expected title");
   check(html.includes('rel="canonical" href="https://saurabh11sharma.github.io/"'),
     "Live homepage serves its canonical URL");
   check(html.includes('name="robots" content="index, follow'),
@@ -61,7 +60,7 @@ if (resumeResponse.ok) {
 }
 
 if (failures.length) {
-  console.error(`\\nLive-site validation failed: ${failures.length} check(s).`);
+  console.error(`Live-site validation failed: ${failures.length} check(s).`);
   process.exitCode = 1;
 } else {
   console.log("All live-site checks passed.");
