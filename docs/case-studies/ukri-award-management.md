@@ -1,7 +1,7 @@
 # UKRI Funding Service — Award Management
 
 **Engagement:** FornaxTech, working with Kerv Digital (London, UK)  
-**Role:** Senior Technical Lead  
+**Responsibilities:** Hands-on engineering and team leadership  
 **Period:** December 2025 – August 2026  
 **Delivery context:** Distributed team across India and the UK
 
