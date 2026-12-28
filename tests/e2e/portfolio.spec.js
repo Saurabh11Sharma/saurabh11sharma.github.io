@@ -121,7 +121,10 @@ test("portfolio experience and project links remain internally consistent", asyn
   expect(body).toContain("Mar 2024 – Aug 2025");
   expect(body).toContain("Radiant Digital");
   const projectLinks = await page.locator(".project-card a.project-link").evaluateAll(links => links.map(link => link.href));
-  expect(projectLinks).toHaveLength(6);
+  expect(projectLinks).toHaveLength(7);
+  expect(projectLinks).toContain("https://github.com/Saurabh11Sharma/saas-platform-backend");
+  expect(body).toContain("Flagship · In active development");
+  expect(body).toContain("public authentication, most business workflows and production deployment remain planned.");
   for (const href of projectLinks) {
     expect(new URL(href).protocol).toBe("https:");
     expect(new URL(href).hostname).toBe("github.com");
