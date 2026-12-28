@@ -1,6 +1,6 @@
 # Portfolio content and link review
 
-**Review date:** 11 December 2026
+**Review date:** 28 December 2026
 
 ## Verified public destinations
 
@@ -24,17 +24,17 @@ The project descriptions intentionally describe repository scope rather than cla
 
 ## Career information represented on the site
 
-- FornaxTech engagement with Kerv Digital (London): December 2025 – August 2026; UKRI Funding Service Award Management delivery; India / UK collaboration.
+- FornaxTech engagement with Kerv Digital (London): December 2025 – August 2026; UKRI Funding Service Award Management delivery; India / UK collaboration. The portfolio describes the verified hands-on engineering and team-leadership responsibilities rather than presenting an unconfirmed formal employer title.
 - Radiant Digital: March 2024 – August 2025; System Analyst; Verizon NTT client engagement.
 - Earlier roles are retained as currently represented in the portfolio timeline.
 
 ## Items deliberately not guessed
 
-The public repository and current profile context do not independently establish every résumé detail. Before the next résumé refresh, compare the formal Kerv job title shown on the portfolio and the issuer of the Generative AI / Machine Learning certificate against the final approved résumé. No new performance metrics, client claims, credentials or employer dates were invented during this review.
+The public repository and current profile context do not independently establish every résumé detail. The portfolio therefore describes the Kerv engagement through verified responsibilities rather than asserting a formal employer title. The Generative AI / Machine Learning certificate is listed without an issuer because the issuer has not been established. No new performance metrics, client claims, credentials or employer dates were invented during this review.
 
 ## Ongoing content-review checklist
 
-- Compare employer, client, formal title and month/year dates with the approved résumé.
+- Compare employer, client and month/year dates with the approved résumé; add the formal Kerv title only when verified.
 - Confirm project cards point to public, non-archived repositories and accurately describe their READMEs.
 - Keep client work at a non-confidential summary level; never publish private code, architecture diagrams or data.
 - Check the PDF résumé and portfolio experience timeline together before deployment.
