@@ -114,6 +114,10 @@ test("portfolio experience and project links remain internally consistent", asyn
   const body = await page.locator("body").innerText();
   expect(body).toContain("Dec 2025 – Aug 2026");
   expect(body).toContain("Award Management module");
+  expect(body).toContain("Hands-on Engineering & Team Leadership");
+  expect(body).not.toContain("Senior Technical Lead");
+  expect(body).toContain("Professional Certificate Course in Generative AI and Machine Learning");
+  expect(body).not.toContain("Professional certificate · Completed");
   expect(body).toContain("Mar 2024 – Aug 2025");
   expect(body).toContain("Radiant Digital");
   const projectLinks = await page.locator(".project-card a.project-link").evaluateAll(links => links.map(link => link.href));
