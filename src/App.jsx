@@ -122,7 +122,7 @@ const projects = [
 
 const experience = [
   {
-    role: "Senior Technical Lead",
+    role: "Hands-on Engineering & Team Leadership",
     company: "FornaxTech · Client: Kerv Digital, London, UK",
     period: "Dec 2025 – Aug 2026",
     points: [
@@ -228,7 +228,7 @@ const education = [
   },
   {
     title: "Professional Certificate Course in Generative AI and Machine Learning",
-    institution: "Professional certificate",
+    institution: null,
     year: "Completed",
     type: "Certification",
   },
@@ -460,7 +460,7 @@ function App() {
                 <article className="credential-card" key={item.title}>
                   <span>{item.type}</span>
                   <h3>{item.title}</h3>
-                  <p>{item.institution} <b>·</b> {item.year}</p>
+                  <p>{item.institution ? <>{item.institution} <b>·</b> </> : null}{item.year}</p>
                 </article>
               ))}
             </div>
