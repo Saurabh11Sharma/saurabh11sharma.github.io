@@ -16,6 +16,15 @@ function check(condition, message) {
 
 check(existsSync(join(root, "LICENSE")), "Repository includes its declared MIT license");
 
+const gitignorePath = join(root, ".gitignore");
+check(existsSync(gitignorePath), "Repository includes generated-file ignore rules");
+if (existsSync(gitignorePath)) {
+  const ignoreRules = new Set(readFileSync(gitignorePath, "utf8").split(/\\r?\\n/).map(rule => rule.trim()));
+  for (const directory of ["dist", "node_modules", "playwright-report", "test-results", ".lighthouseci"]) {
+    check(ignoreRules.has(`/${directory}/`), `Generated directory is ignored: ${directory}/`);
+  }
+}
+
 const cssPath = join(root, "src", "index.css");
 check(existsSync(cssPath), "Portfolio stylesheet is available");
 if (existsSync(cssPath)) {

@@ -30,6 +30,14 @@ const PROFILE = {
   resume: "/Saurabh_Sharma.pdf",
 };
 
+function getSystemTheme() {
+  try {
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+  } catch {
+    return false;
+  }
+}
+
 const expertise = [
   {
     icon: Code2,
@@ -253,26 +261,45 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function App() {
-  const [dark, setDark] = useState(() => {
+  const [themePreference, setThemePreference] = useState(() => {
     try {
       const savedTheme = window.localStorage.getItem("portfolio-theme");
-      if (savedTheme === "dark") return true;
-      if (savedTheme === "light") return false;
-      return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+      if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
     } catch {
-      return false;
+      // Continue with the operating-system preference when storage is unavailable.
     }
+    return "system";
   });
+  const [systemDark, setSystemDark] = useState(getSystemTheme);
+  const dark = themePreference === "system" ? systemDark : themePreference === "dark";
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
 
   useEffect(() => {
+    let mediaQuery;
     try {
-      window.localStorage.setItem("portfolio-theme", dark ? "dark" : "light");
+      mediaQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
+    } catch {
+      return undefined;
+    }
+    if (!mediaQuery) return undefined;
+
+    const handleChange = event => setSystemDark(event.matches);
+    mediaQuery.addEventListener?.("change", handleChange);
+    return () => mediaQuery.removeEventListener?.("change", handleChange);
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (themePreference === "system") {
+        window.localStorage.removeItem("portfolio-theme");
+      } else {
+        window.localStorage.setItem("portfolio-theme", themePreference);
+      }
     } catch {
       // The theme still works for this visit when storage is unavailable.
     }
-  }, [dark]);
+  }, [themePreference]);
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
@@ -296,6 +323,7 @@ function App() {
   ];
 
   const closeMenu = () => setMobileOpen(false);
+  const toggleTheme = () => setThemePreference(dark ? "light" : "dark");
 
   return (
     <div className={dark ? "app-shell dark-theme" : "app-shell"}>
@@ -315,10 +343,10 @@ function App() {
           </nav>
 
           <div className="nav-actions">
-            <button className="icon-button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
+            <button type="button" className="icon-button" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} aria-pressed={dark}>
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <button ref={menuButtonRef} className="icon-button mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="primary-navigation">
+            <button type="button" ref={menuButtonRef} className="icon-button mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="primary-navigation">
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
