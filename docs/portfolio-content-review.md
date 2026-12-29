@@ -20,7 +20,7 @@ The eight repositories currently represented by project cards were checked again
 
 The Udemy extension was reviewed at source level. It uses a Manifest V3 manifest, a popup toggle, a background service worker and a content script. The content script checks the current curriculum-item title and clicks the Udemy next-item control when the title indicates a quiz or article. The portfolio does not claim that it automates video playback or supports platforms beyond Udemy.
 
-The current public repository search also returned the portfolio and profile repositories. No deleted repository is retained in the portfolio project-card list. A historical clone URL in the Udemy extension README pointed to `auto-quiz-skipper`, which no longer resolves; that README is being corrected separately to use the current repository address.
+The current public repository search also returned the portfolio and profile repositories. No deleted repository is retained in the portfolio project-card list. The Udemy extension README previously referenced the deleted `auto-quiz-skipper` repository. That instruction was corrected in [PR #1](https://github.com/Saurabh11Sharma/udemy-auto-skip-quiz-article/pull/1); its clone command now points to the current `udemy-auto-skip-quiz-article` repository.
 
 ## Learning vault references
 
