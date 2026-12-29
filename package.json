@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/write-build-info.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/write-build-info.mjs",
     "preview": "vite preview",
     "check:site": "node scripts/check-site.mjs",
     "test:e2e": "playwright test",

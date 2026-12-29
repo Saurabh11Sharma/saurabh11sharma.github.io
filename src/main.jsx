@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import './index.css';
 import OnlineCV from "./App.jsx";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+ReactDOM.hydrateRoot(document.getElementById("root"),
   <React.StrictMode>
     <OnlineCV />
   </React.StrictMode>
