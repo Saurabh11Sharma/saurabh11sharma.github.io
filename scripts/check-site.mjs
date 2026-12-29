@@ -90,12 +90,12 @@ if (existsSync(htmlPath)) {
   check(/<html\b[^>]*lang="en"/i.test(html), "Document declares its primary language");
   check(/name="viewport"/i.test(html), "Page declares a responsive viewport");
   check(/<title>[^<]+<\/title>/i.test(html), "Page has a document title");
-  check(/<main\\b[^>]*id="main-content"/i.test(html), "Homepage main content is present in the initial HTML response");
-  check(/<h1\\b[^>]*>[\\s\\S]*?Saurabh Sharma[\\s\\S]*?<\\/h1>/i.test(html),
+  check(/<main\b[^>]*id="main-content"/i.test(html), "Homepage main content is present in the initial HTML response");
+  check(/<h1\b[^>]*>[\s\S]*?Saurabh Sharma[\s\S]*?<\/h1>/i.test(html),
     "Primary portfolio heading is server-rendered for search crawlers");
   check(/SaaS Platform/.test(html) && /Award Management module/.test(html),
     "Key project and career content is available without client-side JavaScript");
-  const renderedProjectLinks = [...html.matchAll(/href="https:\\/\\/github\\.com\\/Saurabh11Sharma\\/[^"]+"/g)];
+  const renderedProjectLinks = [...html.matchAll(/href="https:\/\/github\.com\/Saurabh11Sharma\/[^"]+"/g)];
   check(renderedProjectLinks.length >= 8, "Project links are present in the pre-rendered homepage");
   const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? "";
   check(description.length >= 100 && description.length <= 160,
@@ -127,7 +127,7 @@ if (existsSync(htmlPath)) {
 
     if (existsSync(localPath) && asset.endsWith(".css")) {
       const builtCss = readFileSync(localPath, "utf8");
-      check(!/@tailwind\\b|tailwindcss/i.test(builtCss),
+      check(!/@tailwind\b|tailwindcss/i.test(builtCss),
         "Built CSS does not contain removed Tailwind directives or runtime references");
     }
 
