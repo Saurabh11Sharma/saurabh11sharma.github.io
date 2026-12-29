@@ -56,8 +56,10 @@ test("theme control switches between light and dark themes", async ({ page }) =>
 });
 
 test("theme preference is retained after reloading the page", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("portfolio-theme", "light"));
   await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("portfolio-theme", "light"));
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await expect(page.locator(".app-shell")).toHaveClass(/dark-theme/);
   await page.reload();
