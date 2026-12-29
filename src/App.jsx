@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -253,8 +253,38 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function App() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(() => {
+    try {
+      const savedTheme = window.localStorage.getItem("portfolio-theme");
+      if (savedTheme === "dark") return true;
+      if (savedTheme === "light") return false;
+      return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+    } catch {
+      return false;
+    }
+  });
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("portfolio-theme", dark ? "dark" : "light");
+    } catch {
+      // The theme still works for this visit when storage is unavailable.
+    }
+  }, [dark]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const handleKeyDown = event => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
 
   const navItems = [
     ["About", "#about"],
@@ -288,7 +318,7 @@ function App() {
             <button className="icon-button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <button className="icon-button mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="primary-navigation">
+            <button ref={menuButtonRef} className="icon-button mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="primary-navigation">
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
