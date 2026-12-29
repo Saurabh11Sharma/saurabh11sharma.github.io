@@ -71,6 +71,14 @@ const expertise = [
 
 const projects = [
   {
+    category: "Flagship · In active development",
+    title: "SaaS Platform",
+    description: "An evolving multi-tenant SaaS reference implementation focused on service-owned data, Hexagonal Architecture and replaceable infrastructure adapters. The current baseline includes gateway and core service processes, Identity persistence and tested Field Operations domain workflows; public authentication, most business workflows and production deployment remain planned.",
+    stack: ["TypeScript", "Node.js", "NestJS", "PostgreSQL", "Docker", "Hexagonal Architecture"],
+    href: "https://github.com/Saurabh11Sharma/saas-platform-backend",
+    action: "Explore active project",
+  },
+  {
     category: "Backend API",
     title: "NestJS API",
     description: "A NestJS and TypeScript API codebase with user authentication, session handling, guarded routes, report workflows, DTO serialization, TypeORM and database migrations.",

@@ -4,8 +4,9 @@
 
 ## Verified public destinations
 
-The six public repository destinations used by the project cards were checked against GitHub's repository API. All six repositories exist, are public and are not archived at the time of review:
+The seven public repository destinations used by the project cards were checked against GitHub's repository API. All seven repositories exist, are public and are not archived at the time of review:
 
+- saas-platform-backend (flagship project; active development, with incomplete capabilities explicitly labelled)
 - nestjs-api
 - nestjs-microservices
 - serverless-aws-nodejs

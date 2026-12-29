@@ -47,8 +47,8 @@ if (existsSync(appPath)) {
   }
 
   const projectUrls = [...source.matchAll(/href:\s*"(https:\/\/github\.com\/Saurabh11Sharma\/[^"]+)"/g)].map(match => match[1]);
-  check(projectUrls.length === 6 && new Set(projectUrls).size === projectUrls.length && projectUrls.every(url => url.startsWith("https://github.com/Saurabh11Sharma/")),
-    "Six public project cards use unique HTTPS GitHub repository links");
+  check(projectUrls.length === 7 && new Set(projectUrls).size === projectUrls.length && projectUrls.every(url => url.startsWith("https://github.com/Saurabh11Sharma/")),
+    "Seven public project cards use unique HTTPS GitHub repository links");
   const newTabLinks = [...source.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map(match => match[0]);
   check(newTabLinks.every(tag => /\brel="[^"]*(?:noopener|noreferrer)[^"]*"/.test(tag)),
     "Links opening new tabs include safe rel attributes");
