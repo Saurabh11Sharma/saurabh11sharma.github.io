@@ -91,7 +91,7 @@ if (existsSync(htmlPath)) {
   check(/name="viewport"/i.test(html), "Page declares a responsive viewport");
   check(/<title>[^<]+<\/title>/i.test(html), "Page has a document title");
   check(/<main\b[^>]*id="main-content"/i.test(html), "Homepage main content is present in the initial HTML response");
-  check(/<h1\b[^>]*>[\s\S]*?Saurabh Sharma[\s\S]*?<\/h1>/i.test(html),
+  check(/<h1\b[^>]*>[\s\S]*?reliable software[\s\S]*?<\/h1>/i.test(html),
     "Primary portfolio heading is server-rendered for search crawlers");
   check(/SaaS Platform/.test(html) && /Award Management module/.test(html),
     "Key project and career content is available without client-side JavaScript");
