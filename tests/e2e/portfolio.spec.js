@@ -123,6 +123,17 @@ test("skip link is keyboard accessible and targets main content", async ({ page 
   await expect(page.locator("main#main-content")).toBeVisible();
 });
 
+test("production build metadata identifies the source revision", async ({ request }) => {
+  const response = await request.get("/build-info.json");
+  expect(response.ok()).toBeTruthy();
+  const buildInfo = await response.json();
+  expect(buildInfo.commit).toMatch(/^(?:[a-f0-9]{40}|local)$/);
+  expect(Number.isNaN(Date.parse(buildInfo.builtAt))).toBe(false);
+  if (process.env.GITHUB_SHA) {
+    expect(buildInfo.commit).toBe(process.env.GITHUB_SHA.toLowerCase());
+  }
+});
+
 test("résumé PDF is served from the deployed site", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: /View résumé/ })).toHaveAttribute("href", "/Saurabh_Sharma.pdf");
@@ -194,8 +205,9 @@ test("portfolio experience and project links remain internally consistent", asyn
   expect(body).toContain("Mar 2024 – Aug 2025");
   expect(body).toContain("Radiant Digital");
   const projectLinks = await page.locator(".project-card a.project-link").evaluateAll(links => links.map(link => link.href));
-  expect(projectLinks).toHaveLength(7);
+  expect(projectLinks).toHaveLength(8);
   expect(projectLinks).toContain("https://github.com/Saurabh11Sharma/saas-platform-backend");
+  expect(projectLinks).toContain("https://github.com/Saurabh11Sharma/udemy-auto-skip-quiz-article");
   const flagshipCard = page.locator(".project-card").filter({ has: page.getByRole("heading", { name: "SaaS Platform", exact: true }) });
   await expect(flagshipCard).toHaveCount(1);
   await expect(flagshipCard.locator(".project-category")).toHaveText("Flagship · In active development");

@@ -56,11 +56,30 @@ if (existsSync(appPath)) {
   }
 
   const projectUrls = [...source.matchAll(/href:\s*"(https:\/\/github\.com\/Saurabh11Sharma\/[^"]+)"/g)].map(match => match[1]);
-  check(projectUrls.length === 7 && new Set(projectUrls).size === projectUrls.length && projectUrls.every(url => url.startsWith("https://github.com/Saurabh11Sharma/")),
-    "Seven public project cards use unique HTTPS GitHub repository links");
+  check(projectUrls.length === 8 && new Set(projectUrls).size === projectUrls.length && projectUrls.every(url => url.startsWith("https://github.com/Saurabh11Sharma/")),
+    "Eight public project cards use unique HTTPS GitHub repository links");
   const newTabLinks = [...source.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map(match => match[0]);
   check(newTabLinks.every(tag => /\brel="[^"]*(?:noopener|noreferrer)[^"]*"/.test(tag)),
     "Links opening new tabs include safe rel attributes");
+}
+
+const buildInfoPath = join(dist, "build-info.json");
+check(existsSync(buildInfoPath), "Build provenance file is included in deployment output");
+if (existsSync(buildInfoPath)) {
+  let buildInfo = null;
+  try {
+    buildInfo = JSON.parse(readFileSync(buildInfoPath, "utf8"));
+  } catch {
+    buildInfo = null;
+  }
+  check(buildInfo && /^(?:[a-f0-9]{40}|local)$/.test(buildInfo.commit),
+    "Build provenance contains a valid source commit identifier");
+  check(buildInfo && !Number.isNaN(Date.parse(buildInfo.builtAt)),
+    "Build provenance contains a valid build timestamp");
+  if (process.env.GITHUB_SHA) {
+    check(buildInfo?.commit === process.env.GITHUB_SHA.toLowerCase(),
+      "Build provenance matches the GitHub Actions source commit");
+  }
 }
 
 const htmlPath = join(dist, "index.html");

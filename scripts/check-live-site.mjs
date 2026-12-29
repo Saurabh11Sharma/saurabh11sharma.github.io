@@ -18,11 +18,12 @@ async function get(path) {
   return response;
 }
 
-const [homeResponse, robotsResponse, sitemapResponse, resumeResponse] = await Promise.all([
+const [homeResponse, robotsResponse, sitemapResponse, resumeResponse, buildInfoResponse] = await Promise.all([
   get("/"),
   get("/robots.txt"),
   get("/sitemap.xml"),
   get("/Saurabh_Sharma.pdf"),
+  get("/build-info.json"),
 ]);
 
 if (homeResponse.ok) {
@@ -63,6 +64,23 @@ if (homeResponse.ok) {
     const bytes = await response.arrayBuffer();
     check(bytes.byteLength > 0, `Live asset is not empty: ${path}`);
   }));
+}
+
+if (buildInfoResponse.ok) {
+  let buildInfo = null;
+  try {
+    buildInfo = await buildInfoResponse.json();
+  } catch {
+    buildInfo = null;
+  }
+  check(buildInfo && /^[a-f0-9]{40}$/.test(buildInfo.commit),
+    "Live site exposes a valid deployed source commit");
+  check(buildInfo && !Number.isNaN(Date.parse(buildInfo.builtAt)),
+    "Live site exposes a valid build timestamp");
+  if (process.env.GITHUB_SHA) {
+    check(buildInfo?.commit === process.env.GITHUB_SHA.toLowerCase(),
+      `Live source commit matches the deployment workflow commit (${process.env.GITHUB_SHA.slice(0, 7)})`);
+  }
 }
 
 if (robotsResponse.ok) {

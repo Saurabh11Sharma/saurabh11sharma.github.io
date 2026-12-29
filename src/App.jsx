@@ -119,6 +119,14 @@ const projects = [
     action: "Explore repository",
   },
   {
+    category: "Browser extension · Experimental",
+    title: "Udemy Auto-Skip",
+    description: "An experimental Manifest V3 Chrome extension with a popup toggle, background service worker and content script. It checks the current Udemy curriculum item and advances when a quiz or article item and the next control are detected; site-selector changes may require maintenance.",
+    stack: ["Chrome Extensions", "Manifest V3", "JavaScript", "Service Worker"],
+    href: "https://github.com/Saurabh11Sharma/udemy-auto-skip-quiz-article",
+    action: "Explore extension",
+  },
+  {
     category: "Learning library",
     title: "Developer Mastery Vault",
     description: "A growing engineering reference with a structured senior-engineer roadmap, architecture notes, Node.js and TypeScript topics, PostgreSQL, AWS and a curated technical bookshelf.",
