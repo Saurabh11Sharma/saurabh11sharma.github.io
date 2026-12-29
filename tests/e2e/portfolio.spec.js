@@ -32,7 +32,20 @@ test("mobile navigation opens, navigates and closes", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Open navigation" })).toHaveAttribute("aria-expanded", "false");
 });
 
+test("mobile navigation closes with Escape and restores trigger focus", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const openButton = page.getByRole("button", { name: "Open navigation" });
+  await openButton.click();
+  await page.getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Experience", exact: true }).focus();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Open navigation" })).toHaveAttribute("aria-expanded", "false");
+  await expect(openButton).toBeFocused();
+});
+
 test("theme control switches between light and dark themes", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("portfolio-theme", "light"));
   await page.goto("/");
   const shell = page.locator(".app-shell");
   await expect(shell).not.toHaveClass(/dark-theme/);
@@ -40,6 +53,16 @@ test("theme control switches between light and dark themes", async ({ page }) =>
   await expect(shell).toHaveClass(/dark-theme/);
   await page.getByRole("button", { name: "Switch to light theme" }).click();
   await expect(shell).not.toHaveClass(/dark-theme/);
+});
+
+test("theme preference is retained after reloading the page", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("portfolio-theme", "light"));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.locator(".app-shell")).toHaveClass(/dark-theme/);
+  await page.reload();
+  await expect(page.locator(".app-shell")).toHaveClass(/dark-theme/);
+  await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
 });
 
 test("skip link is keyboard accessible and targets main content", async ({ page }) => {
