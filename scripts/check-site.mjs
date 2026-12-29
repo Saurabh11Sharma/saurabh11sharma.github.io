@@ -19,7 +19,7 @@ check(existsSync(join(root, "LICENSE")), "Repository includes its declared MIT l
 const gitignorePath = join(root, ".gitignore");
 check(existsSync(gitignorePath), "Repository includes generated-file ignore rules");
 if (existsSync(gitignorePath)) {
-  const ignoreRules = new Set(readFileSync(gitignorePath, "utf8").split(/\\r?\\n/).map(rule => rule.trim()));
+  const ignoreRules = new Set(readFileSync(gitignorePath, "utf8").split(/\r?\n/).map(rule => rule.trim()));
   for (const directory of ["dist", "node_modules", "playwright-report", "test-results", ".lighthouseci"]) {
     check(ignoreRules.has(`/${directory}/`), `Generated directory is ignored: ${directory}/`);
   }
