@@ -269,19 +269,25 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function App() {
-  const [themePreference, setThemePreference] = useState(() => {
-    try {
-      const savedTheme = window.localStorage.getItem("portfolio-theme");
-      if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
-    } catch {
-      // Continue with the operating-system preference when storage is unavailable.
-    }
-    return "system";
-  });
-  const [systemDark, setSystemDark] = useState(getSystemTheme);
+  const [themePreference, setThemePreference] = useState("system");
+  const [systemDark, setSystemDark] = useState(false);
+  const [themeInitialized, setThemeInitialized] = useState(false);
   const dark = themePreference === "system" ? systemDark : themePreference === "dark";
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem("portfolio-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        setThemePreference(savedTheme);
+      }
+    } catch {
+      // Keep the system preference when browser storage is unavailable.
+    }
+    setSystemDark(getSystemTheme());
+    setThemeInitialized(true);
+  }, []);
 
   useEffect(() => {
     let mediaQuery;
@@ -298,6 +304,7 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!themeInitialized) return;
     try {
       if (themePreference === "system") {
         window.localStorage.removeItem("portfolio-theme");
@@ -307,7 +314,7 @@ function App() {
     } catch {
       // The theme still works for this visit when storage is unavailable.
     }
-  }, [themePreference]);
+  }, [themePreference, themeInitialized]);
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
