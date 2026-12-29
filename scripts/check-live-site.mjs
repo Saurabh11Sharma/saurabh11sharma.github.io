@@ -43,6 +43,26 @@ if (homeResponse.ok) {
   try { person = JSON.parse(jsonld ?? "null"); } catch { person = null; }
   check(person?.["@type"] === "Person" && person?.name === "Saurabh Sharma",
     "Live Person JSON-LD is parseable and identifies the portfolio owner");
+
+  const assetPaths = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]);
+  const javascriptAssets = assetPaths.filter(path => path.split("?")[0].endsWith(".js"));
+  const stylesheetAssets = assetPaths.filter(path => path.split("?")[0].endsWith(".css"));
+  check(javascriptAssets.length > 0, "Live homepage references a JavaScript application bundle");
+  check(stylesheetAssets.length > 0, "Live homepage references a stylesheet bundle");
+
+  const siteOrigin = new URL(origin).origin;
+  await Promise.all(assetPaths.map(async path => {
+    const assetUrl = new URL(path, origin);
+    check(assetUrl.origin === siteOrigin, `Built asset is served from the portfolio origin: ${path}`);
+    if (assetUrl.origin !== siteOrigin) return;
+
+    const response = await get(assetUrl.href);
+    const expectedType = path.endsWith(".js") ? "javascript" : "text/css";
+    check((response.headers.get("content-type") ?? "").includes(expectedType),
+      `Live asset has the expected content type: ${path}`);
+    const bytes = await response.arrayBuffer();
+    check(bytes.byteLength > 0, `Live asset is not empty: ${path}`);
+  }));
 }
 
 if (robotsResponse.ok) {

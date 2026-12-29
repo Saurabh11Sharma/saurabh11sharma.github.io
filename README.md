@@ -27,7 +27,7 @@ A responsive professional portfolio for a Senior Software Engineer and Technical
 
 ## Run locally
 
-Requirements: Node.js 22 or a compatible current LTS release, and npm.
+Requirements: Node.js 22.x and npm. The `.nvmrc` file selects the supported major version; use a Node.js 22 release compatible with the Vite toolchain.
 
     git clone https://github.com/Saurabh11Sharma/saurabh11sharma.github.io.git
     cd saurabh11sharma.github.io
@@ -41,7 +41,7 @@ Vite prints the local development URL in the terminal.
     npm run build
     npm run preview
 
-The production output is generated in the dist directory. Run `npm run check:site` after the build to verify required metadata, generated assets, résumé, favicon, robots file, sitemap, internal navigation targets, duplicate HTML IDs, safe new-tab link attributes, keyboard navigation hooks, and reduced-motion accessibility support. Run `npm run test:e2e` after a production build to execute Chromium, Firefox and WebKit browser tests for navigation, theme switching, skip navigation, résumé delivery, mobile overflow, automated WCAG checks, SEO metadata and portfolio-content consistency. Run `npm run lighthouse` to generate Lighthouse CI reports and enforce the repository's performance, accessibility, best-practice and SEO budgets.
+The production output is generated in the ignored `dist/` directory and is not committed to source control. Playwright and Lighthouse reports are also generated locally and ignored. Run `npm run check:site` after the build to verify required metadata, generated assets, résumé, favicon, robots file, sitemap, internal navigation targets, duplicate HTML IDs, safe new-tab link attributes, keyboard navigation hooks, reduced-motion accessibility support, and generated-output ignore rules. Run `npm run test:e2e` after a production build to execute Chromium, Firefox and WebKit browser tests for navigation, theme switching, skip navigation, résumé delivery, mobile overflow, automated WCAG checks, SEO metadata and portfolio-content consistency. Run `npm run lighthouse` to generate Lighthouse CI reports and enforce the repository's performance, accessibility, best-practice and SEO budgets.
 
 ## Deployment
 
@@ -69,6 +69,7 @@ The GitHub Actions workflow in .github/workflows/pages.yml builds the site on pu
       e2e/
         portfolio.spec.js
     LICENSE
+    .nvmrc
     .github/
       dependabot.yml
       workflows/

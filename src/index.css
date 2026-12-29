@@ -267,6 +267,16 @@ body { background: var(--paper); }
   .learning-banner > div:nth-child(2) { min-width: 100%; }
   .learning-banner a { margin-left: 0; }
 }
+
+/* Keep the compact brand and controls inside very narrow phone viewports. */
+@media (max-width: 360px) {
+  .nav-wrap { padding-inline: 14px; gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-subtitle { font-size: 8px; letter-spacing: .12em; }
+  .nav-actions { gap: 6px; }
+  .icon-button { width: 36px; height: 36px; }
+}
 /* Respect operating-system motion preferences for a more accessible experience. */
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {

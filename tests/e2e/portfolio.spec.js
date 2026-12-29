@@ -55,6 +55,52 @@ test("theme control switches between light and dark themes", async ({ page }) =>
   await expect(shell).not.toHaveClass(/dark-theme/);
 });
 
+test("theme follows system changes until the visitor chooses a preference", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() => localStorage.removeItem("portfolio-theme"));
+  await page.goto("/");
+
+  const shell = page.locator(".app-shell");
+  await expect(shell).toHaveClass(/dark-theme/);
+  await expect(page.getByRole("button", { name: "Switch to light theme" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(shell).not.toHaveClass(/dark-theme/);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(shell).toHaveClass(/dark-theme/);
+
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(shell).not.toHaveClass(/dark-theme/);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(shell).not.toHaveClass(/dark-theme/);
+  await expect(page.getByRole("button", { name: "Switch to dark theme" })).toHaveAttribute("aria-pressed", "false");
+});
+
+test("saved theme takes precedence over the operating-system preference", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() => localStorage.setItem("portfolio-theme", "light"));
+  await page.goto("/");
+  await expect(page.locator(".app-shell")).not.toHaveClass(/dark-theme/);
+});
+
+test("theme control remains usable when browser storage is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    const unavailable = () => {
+      throw new DOMException("Storage access is unavailable", "SecurityError");
+    };
+    Storage.prototype.getItem = unavailable;
+    Storage.prototype.setItem = unavailable;
+    Storage.prototype.removeItem = unavailable;
+  });
+  await page.goto("/");
+  const shell = page.locator(".app-shell");
+  const themeButton = page.getByRole("button", { name: "Switch to dark theme" });
+  await expect(themeButton).toBeVisible();
+  await themeButton.click();
+  await expect(shell).toHaveClass(/dark-theme/);
+});
+
 test("theme preference is retained after reloading the page", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => localStorage.setItem("portfolio-theme", "light"));
@@ -86,14 +132,16 @@ test("résumé PDF is served from the deployed site", async ({ page, request }) 
   expect(Number(response.headers()["content-length"])).toBeGreaterThan(10_000);
 });
 
-test("mobile layout does not introduce horizontal page overflow", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
+test("mobile layouts do not introduce horizontal page overflow", async ({ page }) => {
   await page.goto("/");
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    content: document.documentElement.scrollWidth,
-  }));
-  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+  }
 });
 
 test("accessibility: page has no WCAG A/AA automated violations", async ({ page }) => {
