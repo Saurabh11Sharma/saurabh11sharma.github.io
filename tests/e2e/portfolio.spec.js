@@ -223,7 +223,7 @@ test("homepage response contains meaningful pre-rendered portfolio content", asy
   expect(response.ok()).toBeTruthy();
   const html = await response.text();
   expect(html).toContain('<main id="main-content"');
-  expect(html).toMatch(/<h1[^>]*>[\\s\\S]*?Saurabh Sharma[\\s\\S]*?<\\/h1>/);
+  expect(html).toMatch(/<h1[^>]*>[\s\S]*?Saurabh Sharma[\s\S]*?<\/h1>/);
   expect(html).toContain("SaaS Platform");
   expect(html).toContain("Award Management module");
   expect(html).toContain("https://github.com/Saurabh11Sharma/saas-platform-backend");
