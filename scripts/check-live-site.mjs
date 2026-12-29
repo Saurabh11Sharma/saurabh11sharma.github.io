@@ -45,8 +45,8 @@ if (homeResponse.ok) {
     "Live Person JSON-LD is parseable and identifies the portfolio owner");
 
   const assetPaths = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]);
-  const javascriptAssets = assetPaths.filter(path => /\.js(?:$|\\?)/.test(path));
-  const stylesheetAssets = assetPaths.filter(path => /\.css(?:$|\\?)/.test(path));
+  const javascriptAssets = assetPaths.filter(path => path.split("?")[0].endsWith(".js"));
+  const stylesheetAssets = assetPaths.filter(path => path.split("?")[0].endsWith(".css"));
   check(javascriptAssets.length > 0, "Live homepage references a JavaScript application bundle");
   check(stylesheetAssets.length > 0, "Live homepage references a stylesheet bundle");
 
